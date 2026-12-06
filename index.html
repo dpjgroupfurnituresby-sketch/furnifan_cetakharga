@@ -46,19 +46,21 @@
 
     /* =========================================
        TOMBOL INSTALL - IKON SAJA
-       POSISI POJOK KIRI BAWAH
-       NAIK 10 MM DARI POSISI AWAL
+       POJOK KANAN BAWAH
     ========================================= */
 
     #installButton {
       position: fixed;
       z-index: 99999;
 
-      left: 15px;
+      /* Posisi kanan bawah */
+      right: 15px;
+      left: auto;
 
-      /* Posisi dinaikkan 10 mm */
+      /* Naik sekitar 10 mm dari posisi awal */
       bottom: calc(53px + env(safe-area-inset-bottom));
 
+      /* Ukuran tombol */
       width: 44px;
       height: 44px;
 
@@ -155,7 +157,7 @@
 
     @media (max-width: 480px) {
       #installButton {
-        left: 12px;
+        right: 12px;
       }
     }
 
