@@ -28,7 +28,10 @@
       font-family: Arial, sans-serif;
     }
 
-    /* APLIKASI FULL SCREEN */
+    /* =========================================
+       APLIKASI FULL SCREEN
+    ========================================= */
+
     #appFrame {
       position: fixed;
       top: 0;
@@ -41,34 +44,41 @@
       background: white;
     }
 
-    /* TOMBOL INSTALL DI POJOK KIRI BAWAH */
+    /* =========================================
+       TOMBOL INSTALL - IKON SAJA
+       POSISI POJOK KIRI BAWAH
+       NAIK 10 MM DARI POSISI AWAL
+    ========================================= */
+
     #installButton {
       position: fixed;
       z-index: 99999;
 
       left: 15px;
-      bottom: calc(15px + env(safe-area-inset-bottom));
+
+      /* Posisi dinaikkan 10 mm */
+      bottom: calc(53px + env(safe-area-inset-bottom));
+
+      width: 44px;
+      height: 44px;
 
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
 
-      padding: 12px 18px;
+      padding: 0;
       border: none;
-      border-radius: 30px;
+      border-radius: 50%;
 
       background: #123b5d;
       color: #ffffff;
-
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: .4px;
 
       box-shadow: 0 4px 15px rgba(0,0,0,.25);
 
       cursor: pointer;
       transition: .2s;
+
+      -webkit-tap-highlight-color: transparent;
     }
 
     #installButton:hover {
@@ -80,13 +90,22 @@
       transform: scale(.96);
     }
 
-    #installButton svg {
-      width: 19px;
-      height: 19px;
-      fill: currentColor;
+    #installButton:focus-visible {
+      outline: 3px solid #5ca5e5;
+      outline-offset: 3px;
     }
 
-    /* LOADING */
+    #installButton svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       LOADING
+    ========================================= */
+
     #loading {
       position: fixed;
       inset: 0;
@@ -99,6 +118,9 @@
       justify-content: center;
       align-items: center;
 
+      padding: 20px;
+      text-align: center;
+
       font-size: 15px;
       color: #123b5d;
     }
@@ -106,49 +128,102 @@
     .loader {
       width: 38px;
       height: 38px;
+
       border: 4px solid #e0e8ef;
       border-top: 4px solid #123b5d;
+
       border-radius: 50%;
+
       animation: spin 1s linear infinite;
+
       margin-bottom: 15px;
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     #loading.hidden {
       display: none;
+    }
+
+    /* =========================================
+       TAMPILAN HP
+    ========================================= */
+
+    @media (max-width: 480px) {
+      #installButton {
+        left: 12px;
+      }
+    }
+
+    /* =========================================
+       PENGATURAN GERAKAN
+    ========================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- APLIKASI GOOGLE APPS SCRIPT -->
+  <!-- =========================================
+       APLIKASI GOOGLE APPS SCRIPT
+  ========================================== -->
+
   <iframe
     id="appFrame"
     title="Furnifan-Sales"
     allow="geolocation; camera; microphone">
   </iframe>
 
-  <!-- LOADING -->
+  <!-- =========================================
+       LOADING
+  ========================================== -->
+
   <div id="loading">
     <div class="loader"></div>
-    <strong>Membuka Aplikasi Cetak Harga Furnifan Mebel Surabaya...</strong>
+
+    <strong>
+      Membuka Aplikasi Cetak Harga Furnifan Mebel Surabaya...
+    </strong>
+
     <p>Mohon tunggu sebentar.</p>
   </div>
 
-  <!-- TOMBOL INSTALL -->
-  <button id="installButton" type="button">
+  <!-- =========================================
+       TOMBOL INSTALL - IKON DOWNLOAD
+  ========================================== -->
 
-    <svg viewBox="0 0 24 24">
+  <button
+    id="installButton"
+    type="button"
+    aria-label="Install aplikasi"
+    title="Install aplikasi">
+
+    <svg
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true">
+
       <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+
     </svg>
 
-    INSTALL APLIKASI
-
   </button>
+
+  <!-- =========================================
+       JAVASCRIPT
+  ========================================== -->
 
   <script>
 
@@ -183,11 +258,15 @@
       window.addEventListener("load", async function() {
 
         try {
+
           await navigator.serviceWorker.register("./sw.js");
+
           console.log("Service Worker berhasil dijalankan");
 
         } catch (error) {
+
           console.error("Service Worker error:", error);
+
         }
 
       });
@@ -204,6 +283,11 @@
     const installButton =
       document.getElementById("installButton");
 
+
+    // =========================================
+    // MENAMPILKAN TOMBOL INSTALL
+    // =========================================
+
     window.addEventListener(
       "beforeinstallprompt",
       function(event) {
@@ -218,6 +302,10 @@
     );
 
 
+    // =========================================
+    // KLIK TOMBOL INSTALL
+    // =========================================
+
     installButton.addEventListener("click", async function() {
 
       if (deferredPrompt) {
@@ -227,7 +315,9 @@
         const result = await deferredPrompt.userChoice;
 
         if (result.outcome === "accepted") {
+
           installButton.style.display = "none";
+
         }
 
         deferredPrompt = null;
