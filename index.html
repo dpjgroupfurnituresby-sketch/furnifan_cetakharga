@@ -46,6 +46,7 @@
 
     
 /* TOMBOL INSTALL DI SEBELAH NAMA AKUN */
+
 #installButton {
   position: fixed;
   z-index: 99999;
@@ -63,13 +64,13 @@
   justify-content: center;
 
   padding: 0;
-  border: none;
+  border: 1px solid #dce5ee;
   border-radius: 50%;
 
-  background: #123b5d;
-  color: #ffffff;
+  background: #ffffff;
+  color: #123b5d;
 
-  box-shadow: 0 3px 10px rgba(0,0,0,.20);
+  box-shadow: 0 3px 10px rgba(0,0,0,.15);
 
   cursor: pointer;
   transition: .2s;
@@ -78,7 +79,7 @@
 }
 
 #installButton:hover {
-  background: #1c527d;
+  background: #eaf2fc;
   transform: translateY(-2px);
 }
 
@@ -94,11 +95,10 @@
 #installButton svg {
   width: 21px;
   height: 21px;
-  fill: currentColor;
+  fill: #123b5d;
   pointer-events: none;
 }
 
-/* PENYESUAIAN LAYAR HP */
 @media (max-width: 480px) {
   #installButton {
     top: 14px;
