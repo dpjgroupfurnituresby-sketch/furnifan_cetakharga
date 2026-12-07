@@ -1,374 +1,197 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b5d">
+<meta name="description" content="Aplikasi Cetak Harga Furnifan Mebel Surabaya">
+<title>Furnifan-cetak harga</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#fff;font-family:Arial,sans-serif}
+#appFrame{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#fff}
 
-  <meta name="theme-color" content="#123b5d">
-  <meta name="description" content="Aplikasi Cetak Harga Furnifan Mebel Surabaya">
-
-  <title>Furnifan-cetak harga</title>
-
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon-192.png" type="image/png">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #ffffff;
-      font-family: Arial, sans-serif;
-    }
-
-    /* =========================================
-       APLIKASI FULL SCREEN
-    ========================================= */
-
-    #appFrame {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      border: none;
-      display: block;
-      background: white;
-    }
-
-    
-/* TOMBOL INSTALL DI SEBELAH NAMA AKUN */
-
-#installButton {
-  position: fixed;
-  z-index: 99999;
-
-  top: 14px;
-  right: 155px;
-  left: auto;
-  bottom: auto;
-
-  width: 42px;
-  height: 42px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0;
-  border: 1px solid #dce5ee;
-  border-radius: 50%;
-
-  background: #ffffff;
-  color: #123b5d;
-
-  box-shadow: 0 3px 10px rgba(0,0,0,.15);
-
-  cursor: pointer;
-  transition: .2s;
-
-  -webkit-tap-highlight-color: transparent;
+/* Tombol install: putih, ikon biru, posisi awal kanan atas */
+#installButton{
+  position:fixed!important;z-index:99999;top:14px;right:155px;left:auto;bottom:auto;
+  width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  padding:0;border:1px solid #dce5ee;border-radius:50%;background:#fff;color:#123b5d;
+  box-shadow:0 3px 10px rgba(0,0,0,.20);cursor:grab;user-select:none;
+  -webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;
+  transition:background .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent
 }
+#installButton:hover{background:#eaf2fc}
+#installButton:active{cursor:grabbing}
+#installButton.dragging{cursor:grabbing;box-shadow:0 8px 24px rgba(0,0,0,.30);transition:none}
+#installButton svg{width:21px;height:21px;fill:#123b5d;pointer-events:none}
 
-#installButton:hover {
-  background: #eaf2fc;
-  transform: translateY(-2px);
+#loading{
+  position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;padding:20px;text-align:center;font-size:15px;color:#123b5d
 }
-
-#installButton:active {
-  transform: scale(.96);
-}
-
-#installButton:focus-visible {
-  outline: 3px solid #5ca5e5;
-  outline-offset: 3px;
-}
-
-#installButton svg {
-  width: 21px;
-  height: 21px;
-  fill: #123b5d;
-  pointer-events: none;
-}
-
-
-
-/* POSISI TOMBOL INSTALL UNTUK HP DAN TABLET */
-@media screen and (max-width: 768px) {
-  #installButton {
-    position: fixed !important;
-    top: 14px !important;
-    right: 190px !important;
-    left: auto !important;
-    bottom: auto !important;
-
-    width: 38px !important;
-    height: 38px !important;
-
-    background: #ffffff !important;
-    color: #123b5d !important;
-  }
-
-  #installButton svg {
-    width: 19px !important;
-    height: 19px !important;
-    fill: #123b5d !important;
-  }
-}
-
-    /* =========================================
-       LOADING
-    ========================================= */
-
-    #loading {
-      position: fixed;
-      inset: 0;
-      z-index: 100000;
-
-      background: #ffffff;
-
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-
-      padding: 20px;
-      text-align: center;
-
-      font-size: 15px;
-      color: #123b5d;
-    }
-
-    .loader {
-      width: 38px;
-      height: 38px;
-
-      border: 4px solid #e0e8ef;
-      border-top: 4px solid #123b5d;
-
-      border-radius: 50%;
-
-      animation: spin 1s linear infinite;
-
-      margin-bottom: 15px;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    #loading.hidden {
-      display: none;
-    }
-
-    /* =========================================
-       TAMPILAN HP
-    ========================================= */
-
-    @media (max-width: 480px) {
-      #installButton {
-        right: 12px;
-      }
-    }
-
-    /* =========================================
-       PENGATURAN GERAKAN
-    ========================================= */
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+.loader{width:38px;height:38px;border:4px solid #e0e8ef;border-top:4px solid #123b5d;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:15px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loading.hidden{display:none}
+@media(max-width:768px){#installButton{width:40px;height:40px}#installButton svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
-
 <body>
+<iframe id="appFrame" title="Furnifan-Sales" allow="geolocation; camera; microphone"></iframe>
 
-  <!-- =========================================
-       APLIKASI GOOGLE APPS SCRIPT
-  ========================================== -->
+<div id="loading">
+  <div class="loader"></div>
+  <strong>Membuka Aplikasi Cetak Harga Furnifan Mebel Surabaya...</strong>
+  <p>Mohon tunggu sebentar.</p>
+</div>
 
-  <iframe
-    id="appFrame"
-    title="Furnifan-Sales"
-    allow="geolocation; camera; microphone">
-  </iframe>
+<button id="installButton" type="button"
+  aria-label="Install aplikasi. Tekan dan tahan untuk memindahkan tombol."
+  title="Klik untuk install; tekan dan tahan untuk memindahkan">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+  </svg>
+</button>
 
-  <!-- =========================================
-       LOADING
-  ========================================== -->
+<script>
+/* URL Google Apps Script */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypqYP-gixK4ten3w0MlXTnhCQzLh5KAY3QXgarrrenuTZWCWecBcYsfpbGu9W3W-qQ8A/exec";
 
-  <div id="loading">
-    <div class="loader"></div>
+/* Membuka aplikasi */
+const appFrame = document.getElementById("appFrame");
+const loading = document.getElementById("loading");
+const installButton = document.getElementById("installButton");
+appFrame.src = SCRIPT_URL;
+appFrame.addEventListener("load", function(){ loading.classList.add("hidden"); });
 
-    <strong>
-      Membuka Aplikasi Cetak Harga Furnifan Mebel Surabaya...
-    </strong>
-
-    <p>Mohon tunggu sebentar.</p>
-  </div>
-
-  <!-- =========================================
-       TOMBOL INSTALL - IKON DOWNLOAD
-  ========================================== -->
-
-  <button
-    id="installButton"
-    type="button"
-    aria-label="Install aplikasi"
-    title="Install aplikasi">
-
-    <svg
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true">
-
-      <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-
-    </svg>
-
-  </button>
-
-  <!-- =========================================
-       JAVASCRIPT
-  ========================================== -->
-
-  <script>
-
-    // =========================================
-    // LINK GOOGLE APPS SCRIPT
-    // =========================================
-
-    const SCRIPT_URL =
-      "https://script.google.com/macros/s/AKfycbypqYP-gixK4ten3w0MlXTnhCQzLh5KAY3QXgarrrenuTZWCWecBcYsfpbGu9W3W-qQ8A/exec";
-
-
-    // =========================================
-    // MEMBUKA APLIKASI
-    // =========================================
-
-    const appFrame = document.getElementById("appFrame");
-    const loading = document.getElementById("loading");
-
-    appFrame.src = SCRIPT_URL;
-
-    appFrame.addEventListener("load", function() {
-      loading.classList.add("hidden");
-    });
-
-
-    // =========================================
-    // SERVICE WORKER
-    // =========================================
-
-    if ("serviceWorker" in navigator) {
-
-      window.addEventListener("load", async function() {
-
-        try {
-
-          await navigator.serviceWorker.register("./sw.js");
-
-          console.log("Service Worker berhasil dijalankan");
-
-        } catch (error) {
-
-          console.error("Service Worker error:", error);
-
-        }
-
-      });
-
+/* Service worker */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async function(){
+    try {
+      await navigator.serviceWorker.register("./sw.js");
+      console.log("Service Worker berhasil dijalankan");
+    } catch(error) {
+      console.error("Service Worker error:", error);
     }
+  });
+}
 
+/* Install prompt */
+let deferredPrompt = null;
 
-    // =========================================
-    // INSTALL APLIKASI
-    // =========================================
+/* Drag tombol dengan tekan-tahan (mouse atau layar sentuh) */
+let pressTimer = null;
+let activePointer = null;
+let dragStarted = false;
+let suppressInstallClick = false;
+let startX = 0, startY = 0, startLeft = 0, startTop = 0;
+const LONG_PRESS_TIME = 400;
+const MOVE_LIMIT = 9;
 
-    let deferredPrompt = null;
+installButton.addEventListener("pointerdown", function(event){
+  if(event.pointerType === "mouse" && event.button !== 0) return;
+  clearTimeout(pressTimer);
+  activePointer = event.pointerId;
+  dragStarted = false;
+  startX = event.clientX;
+  startY = event.clientY;
+  const rect = installButton.getBoundingClientRect();
+  startLeft = rect.left;
+  startTop = rect.top;
 
-    const installButton =
-      document.getElementById("installButton");
+  pressTimer = setTimeout(function(){
+    if(activePointer !== event.pointerId) return;
+    dragStarted = true;
+    installButton.style.left = startLeft + "px";
+    installButton.style.top = startTop + "px";
+    installButton.style.right = "auto";
+    installButton.style.bottom = "auto";
+    installButton.classList.add("dragging");
+    try { installButton.setPointerCapture(event.pointerId); } catch(error) {}
+  }, LONG_PRESS_TIME);
+});
 
+installButton.addEventListener("pointermove", function(event){
+  if(activePointer !== event.pointerId) return;
+  const dx = event.clientX - startX;
+  const dy = event.clientY - startY;
 
-    // =========================================
-    // MENAMPILKAN TOMBOL INSTALL
-    // =========================================
+  if(!dragStarted){
+    if(Math.hypot(dx,dy) > MOVE_LIMIT){
+      clearTimeout(pressTimer);
+      activePointer = null;
+    }
+    return;
+  }
 
-    window.addEventListener(
-      "beforeinstallprompt",
-      function(event) {
+  event.preventDefault();
+  const maxLeft = Math.max(0, window.innerWidth - installButton.offsetWidth);
+  const maxTop = Math.max(0, window.innerHeight - installButton.offsetHeight);
+  installButton.style.left = Math.max(0,Math.min(maxLeft,startLeft+dx)) + "px";
+  installButton.style.top = Math.max(0,Math.min(maxTop,startTop+dy)) + "px";
+});
 
-        event.preventDefault();
+function finishInstallDrag(event){
+  if(activePointer !== event.pointerId) return;
+  clearTimeout(pressTimer);
+  if(dragStarted){
+    suppressInstallClick = true;
+    installButton.classList.remove("dragging");
+  }
+  dragStarted = false;
+  activePointer = null;
+}
+installButton.addEventListener("pointerup",finishInstallDrag);
+installButton.addEventListener("pointercancel",finishInstallDrag);
+installButton.addEventListener("lostpointercapture",function(){
+  clearTimeout(pressTimer);
+  installButton.classList.remove("dragging");
+  dragStarted = false;
+  activePointer = null;
+});
 
-        deferredPrompt = event;
+/* Jika tombol baru saja digeser, cegah klik install */
+installButton.addEventListener("click",function(event){
+  if(suppressInstallClick){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    suppressInstallClick = false;
+  }
+},true);
 
-        installButton.style.display = "flex";
+/* Browser memberi tahu bahwa aplikasi dapat di-install */
+window.addEventListener("beforeinstallprompt",function(event){
+  event.preventDefault();
+  deferredPrompt = event;
+  installButton.style.display = "flex";
+});
 
-      }
-    );
+/* Klik singkat menjalankan instalasi */
+installButton.addEventListener("click",async function(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const result = await deferredPrompt.userChoice;
+    if(result.outcome === "accepted") installButton.style.display = "none";
+    deferredPrompt = null;
+  }else{
+    alert("Untuk menginstal aplikasi:\n\n1. Buka menu browser Chrome atau Edge.\n2. Pilih Install App atau Instal Aplikasi.\n3. Ikuti petunjuk instalasi.");
+  }
+});
 
+/* Sembunyikan tombol setelah aplikasi berhasil di-install */
+window.addEventListener("appinstalled",function(){installButton.style.display="none";});
 
-    // =========================================
-    // KLIK TOMBOL INSTALL
-    // =========================================
-
-    installButton.addEventListener("click", async function() {
-
-      if (deferredPrompt) {
-
-        deferredPrompt.prompt();
-
-        const result = await deferredPrompt.userChoice;
-
-        if (result.outcome === "accepted") {
-
-          installButton.style.display = "none";
-
-        }
-
-        deferredPrompt = null;
-
-      } else {
-
-        alert(
-          "Untuk menginstal aplikasi:\n\n" +
-          "1. Buka menu browser Chrome atau Edge.\n" +
-          "2. Pilih Install App atau Instal Aplikasi.\n" +
-          "3. Ikuti petunjuk instalasi."
-        );
-
-      }
-
-    });
-
-
-    // =========================================
-    // SETELAH BERHASIL DIINSTALL
-    // =========================================
-
-    window.addEventListener("appinstalled", function() {
-
-      installButton.style.display = "none";
-
-    });
-
-  </script>
-
+/* Pastikan tombol yang sudah dipindahkan tetap berada di dalam layar saat resize */
+window.addEventListener("resize",function(){
+  if(installButton.style.left === "") return;
+  const rect = installButton.getBoundingClientRect();
+  const maxLeft = Math.max(0,window.innerWidth-installButton.offsetWidth);
+  const maxTop = Math.max(0,window.innerHeight-installButton.offsetHeight);
+  installButton.style.left = Math.max(0,Math.min(maxLeft,rect.left)) + "px";
+  installButton.style.top = Math.max(0,Math.min(maxTop,rect.top)) + "px";
+});
+</script>
 </body>
 </html>
